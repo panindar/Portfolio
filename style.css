@@ -1,48 +1,354 @@
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;color-scheme:light}
-body{background:#fdfdfd;color:#4b5563;font:1rem/1.7 "DM Sans",system-ui,sans-serif}
-h1,h2,h3,.logo{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#111827;line-height:1.2;letter-spacing:-.02em}
-a{color:#0b7a55;text-decoration:none}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e1e4e8}
-.bar{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;font-size:1.15rem} .logo i{color:#0b7a55;font-style:normal}
-#menu{background:none;border:0;font-size:1.4rem;color:#6b7280;cursor:pointer;padding:4px 8px}
-nav{display:none;border-top:1px solid #e1e4e8} nav.open{display:block}
-nav a{display:block;padding:10px 24px;text-align:center;font-weight:700}
-section{padding:56px 0;border-bottom:1px solid #e1e4e8;scroll-margin-top:64px}
-.hero{text-align:center}
-.kicker,.label{font-family:"JetBrains Mono",monospace;color:#0b7a55}
-.label{text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;font-weight:600}
-h1{font-size:clamp(2rem,8vw,2.8rem);font-weight:800;margin:16px 0}
-h2{font-size:1.5rem;margin:6px 0 28px}
-h3{font-size:1.08rem;margin-bottom:8px}
-.hero .lead{max-width:56ch;margin:0 auto 28px}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{border:1px solid #e1e4e8;border-radius:10px;padding:12px 24px;font-weight:700;color:#4b5563;background:#fff}
-.btn.solid{background:#0b7a55;border-color:#0b7a55;color:#fff}
-.photo{display:block;width:100%;max-width:300px;margin:36px auto 0;border-radius:24px;border:1px solid #e1e4e8}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.box{background:#f3f4f6;border:1px solid #e1e4e8;border-radius:14px;padding:24px}
-.stat{text-align:center} .stat b{display:block;font:800 1.7rem "Plus Jakarta Sans",system-ui,sans-serif;color:#0b7a55}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:26px}
-.tags li{font:400 .82rem "JetBrains Mono",monospace;background:#f3f4f6;border:1px solid #e1e4e8;border-radius:6px;padding:4px 11px}
-.box .tags{margin:16px 0 0} .box .tags li{color:#0b7a55;background:#e7f1ed;border-color:#c5ddd3}
-.job{position:relative;border-left:2px solid #e1e4e8;padding:0 0 32px 24px}
-.job::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #0b7a55}
-.job h3{margin:0} .date{font:400 .85rem "JetBrains Mono",monospace;color:#6b7280}
-.role{color:#0b7a55;font-weight:700;margin:4px 0 8px} .job ul{padding-left:18px}
-.list{display:grid;gap:16px}
-.row{display:flex;align-items:center;gap:14px;background:#f3f4f6;border:1px solid #e1e4e8;border-radius:12px;padding:16px;margin-bottom:12px}
-.row svg{width:22px;height:22px;flex:none;fill:none;stroke:#6b7280;stroke-width:1.6;stroke-linejoin:round}
-.row a{color:#4b5563;flex:1;min-width:0;overflow-wrap:anywhere}
-.row button{border:1px solid #0b7a55;color:#0b7a55;background:#fff;border-radius:8px;padding:5px 12px;font:700 .82rem "DM Sans",sans-serif;cursor:pointer}
-footer{text-align:center;padding:28px;font-size:.85rem;color:#6b7280}
-@media (min-width:768px){
-header{display:flex;justify-content:space-between;align-items:center;padding:0 24px}
-header .bar{max-width:none;margin:0;padding:0}
-#menu{display:none}
-nav,nav.open{display:flex;border:0}
-nav a{padding:8px 14px}
+/* 1. Colours and fonts */
+:root {
+  --green: #0b7a55;
+  --green-soft: #e7f1ed;
+  --green-line: #c5ddd3;
+  --heading: #111827;
+  --text: #4b5563;
+  --muted: #6b7280;
+  --line: #e1e4e8;
+  --card: #f3f4f6;
+  --header-height: 64px;
+  --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", monospace;
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 2. Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  padding-top: var(--header-height);
+  background: #fdfdfd;
+  color: var(--text);
+  font: 1rem/1.7 var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.logo {
+  color: var(--heading);
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  margin: 1rem 0;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+}
+
+h2 {
+  margin: 0.4rem 0 1.75rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.08rem;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.wrap {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: var(--header-height);
+}
+
+/* 3. Header (fixed to the top) */
+header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 1.5rem;
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+#menu-button {
+  padding: 0.25rem 0.5rem;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+nav {
+  display: none;
+  border-top: 1px solid var(--line);
+}
+
+nav.open {
+  display: block;
+}
+
+nav a {
+  display: block;
+  padding: 0.6rem 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 4. Introduction */
+.hero {
+  text-align: center;
+}
+
+.kicker,
+.label {
+  color: var(--green);
+  font-family: var(--font-code);
+}
+
+.label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 56ch;
+  margin: 0 auto 1.75rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  margin: 2.25rem auto 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+/* 5. Cards, figures and tags */
+.card {
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font: 800 1.7rem var(--font-heading);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.25rem 0.7rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 0.82rem var(--font-code);
+}
+
+/* 6. Experience timeline */
+.job {
+  position: relative;
+  padding: 0 0 2rem 1.5rem;
+  border-left: 2px solid var(--line);
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+}
+
+.job h3 {
+  margin: 0;
+}
+
+.job ul {
+  padding-left: 1.1rem;
+}
+
+.date {
+  color: var(--muted);
+  font: 0.85rem var(--font-code);
+}
+
+.role {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* 7. Projects */
+.projects {
+  display: grid;
+  gap: 1rem;
+}
+
+.projects .tags {
+  margin: 1rem 0 0;
+}
+
+.projects .tags li {
+  background: var(--green-soft);
+  border-color: var(--green-line);
+  color: var(--green);
+}
+
+/* 8. Contact and footer */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.contact-row svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.contact-row a {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.contact-row button {
+  padding: 0.3rem 0.75rem;
+  background: #fff;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  color: var(--green);
+  font: 700 0.82rem var(--font-body);
+  cursor: pointer;
+}
+
+footer {
+  padding: 1.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* 9. Tablet and desktop: menu links sit side by side */
+@media (min-width: 768px) {
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 1rem;
+  }
+
+  #menu-button {
+    display: none;
+  }
+
+  nav,
+  nav.open {
+    display: flex;
+    border: 0;
+  }
+
+  nav a {
+    padding: 0.5rem 0.9rem;
+  }
+}
+
+/* 10. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
