@@ -278,6 +278,11 @@ nav a {
   color: var(--green);
 }
 
+.projects .metric {
+  margin-top: 0.5rem;
+  color: var(--heading);
+}
+
 /* 8. Contact and footer */
 .contact-row {
   display: flex;
@@ -345,6 +350,29 @@ footer {
 
   nav a {
     padding: 0.5rem 0.9rem;
+  }
+}
+
+/* Projects and contacts: side by side on tablet and desktop, stacked on phones */
+@media (min-width: 768px) {
+  .projects,
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .projects .card {
+    flex: 1 1 20rem;
+  }
+
+  .contact-row {
+    flex: 1 1 14rem;
+    margin-bottom: 0;
+  }
+
+  .contact-row:first-child {
+    flex: 2 1 24rem;
   }
 }
 
